@@ -29,7 +29,7 @@ jobs:
           fetch-depth: 0
 
       - name: Claude Code review
-        uses: anthropics/claude-code-action@61a9c274fa7110a66dfafc1bbbced03833eb25fe # v1
+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1
         with:
           # Subscription token (Pro/Max/Team), not a Console API key.
           # Generate with `claude setup-token` and store as this repo secret.
