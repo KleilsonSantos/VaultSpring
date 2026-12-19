@@ -30,4 +30,7 @@ USER appuser
 
 EXPOSE 8080
 ENV SPRING_PROFILES_ACTIVE=prod
-ENTRYPOINT ["java", "-Dspring.profiles.active=${SPRING_PROFILES_ACTIVE}", "-jar", "app.jar"]
+# Exec-form ENTRYPOINT does not expand ${SPRING_PROFILES_ACTIVE}. Spring Boot
+# already maps that env var; a literal -Dspring.profiles.active=... would override
+# it and skip profile-specific config (prod, hom, prod-vault).
+ENTRYPOINT ["java", "-jar", "app.jar"]

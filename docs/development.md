@@ -168,6 +168,8 @@ docker run -p 8080:8080 -e SPRING_PROFILES_ACTIVE=prod \
   -e SPRING_DATASOURCE_PASSWORD=... vaultspring:local
 ```
 
+The image sets `SPRING_PROFILES_ACTIVE=prod` and starts `java -jar app.jar`. Spring Boot reads the profile from that environment variable. Do not pass `-Dspring.profiles.active=${SPRING_PROFILES_ACTIVE}` in exec-form `ENTRYPOINT`: Docker does not expand the placeholder, and the literal system property overrides the env var.
+
 CI runs the same `docker build` smoke on every PR (`docker-build` job).
 
 ## Testing layout
