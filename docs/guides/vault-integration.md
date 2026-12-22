@@ -66,6 +66,8 @@ Override role name with `VAULT_DB_ROLE` (must match `application-vault.yml`).
 docker compose up -d app   # SPRING_PROFILES_ACTIVE=prod-vault by default
 ```
 
+Compose overrides `POSTGRES_URL` to `jdbc:postgresql://postgres:5432/...` for the `app` container. Keep `.env` on `localhost` so host-side Maven (`spring-boot:run`) still reaches the published Postgres port.
+
 Or locally with Maven:
 
 ```bash
