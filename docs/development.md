@@ -114,6 +114,8 @@ bash scripts/vault-seed-dev.sh
 docker compose up -d app    # SPRING_PROFILES_ACTIVE=prod-vault by default
 ```
 
+The Compose `app` service overrides `POSTGRES_URL` to the `postgres` hostname. `.env` keeps `localhost` for host-side Maven.
+
 Details: [configuration.md](./configuration.md) · Vault guide: [guides/vault-integration.md](./guides/vault-integration.md).
 
 ## Common commands
